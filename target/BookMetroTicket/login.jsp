@@ -1,18 +1,32 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Metro details</title>
+    <meta charset="UTF-8">
+    <title>Passenger Login</title>
 </head>
 <body>
-    <h2> You have logged Book Metro Ticket </h2>
-    <form action="login.jsp" method="post">
-    <%
-        {
-    %>
+    <h2>Login Form</h2>
 
-        <p><b>one way:</b> Rs. 100</p>
-        <p><b>Two way</b> Rs.80</p>
+    <form action="login.jsp" method="post">
+        <label>Email:</label>
+        <input type="email" name="email" required><br><br>
+
+        <label>Password:</label>
+        <input type="password" name="password" required><br><br>
+
+        <input type="submit" value="Login">
+    </form>
+
+    <%-- Simple in-memory check for demo purposes --%>
     <%
+        String email = request.getParameter("email");
+        String password = request.getParameter("password");
+
+        if (email != null && password != null) {
+           
+            out.println("<h3>Login Successful!</h3>");
+            out.println("<p>Welcome, " + email + "</p>");
+            out.println("<p><a href='index.jsp'>Go to Home</a></p>");
         }
     %>
 </body>
